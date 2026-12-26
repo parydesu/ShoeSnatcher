@@ -307,7 +307,7 @@ Transform:
   m_Children:
   - {fileID: 8127679686796314291}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7781865449647467246
 GameObject:
@@ -486,6 +486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Worker
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 024b7b5fb2fe30849a8ee8314b50f382, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 1ebfc82176fdd6146ae3dfe9561d8b2f, type: 2}
     - target: {fileID: 5866666021909216657, guid: 024b7b5fb2fe30849a8ee8314b50f382, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0

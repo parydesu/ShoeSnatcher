@@ -95,7 +95,7 @@ Transform:
   m_Children:
   - {fileID: 4260815475955814001}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6547275454286312241
 GameObject:
@@ -485,6 +485,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 9e29e758eb64dbd4d9112340c56013e1, type: 3}
       propertyPath: m_Name
       value: Adventurer
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9e29e758eb64dbd4d9112340c56013e1, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 1ebfc82176fdd6146ae3dfe9561d8b2f, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9e29e758eb64dbd4d9112340c56013e1, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

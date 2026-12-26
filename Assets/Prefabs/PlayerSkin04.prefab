@@ -378,7 +378,7 @@ Transform:
   m_Children:
   - {fileID: 3786680907387048544}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7337493210406097894
 GameObject:
@@ -486,6 +486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Medieval
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 2d7eee96c88f6fa4fb1867c4a6ddd3c0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 1ebfc82176fdd6146ae3dfe9561d8b2f, type: 2}
     - target: {fileID: 5866666021909216657, guid: 2d7eee96c88f6fa4fb1867c4a6ddd3c0, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
