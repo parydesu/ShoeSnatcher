@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 775be732b806ec74f9b08e1b02f2d92d, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  matchDuration: 60
+  circleRadius: 2
+  initialGoldenShoesCount: 2
+  damageNormalToNormal: 10
+  damageNormalToGolden: 5
+  damageGoldenToNormal: 15
+  damageGoldenToGolden: 10
+  hitDelay: 0.5
+  attackCooldown: 1.5
+  pullBackDuration: 1
+  pushDefenseTime: 3.5
+  npcMinDelay: 2
+  npcMaxDelay: 5
+  npcPushChance: 0.15
+  npcPullBackChance: 0.354
+  npcPushDefenseChance: 0.85

@@ -98,6 +98,70 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3428058737078059006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5621816453979965679}
+  m_Layer: 0
+  m_Name: RightShoeHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5621816453979965679
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3428058737078059006}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8094067308036524520}
+  m_Father: {fileID: 9059782131882247588}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4711242292757065062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7681345543042804584}
+  m_Layer: 0
+  m_Name: LeftShoeHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7681345543042804584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4711242292757065062}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7166456427523388613}
+  m_Father: {fileID: 493709668038440561}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6547275454286312241
 GameObject:
   m_ObjectHideFlags: 0
@@ -125,11 +189,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6547275454286312241}
   m_LocalRotation: {x: -0.7052136, y: -0, z: -0, w: 0.708995}
-  m_LocalPosition: {x: 0.00008, y: 0.00048, z: -0.0003}
-  m_LocalScale: {x: 0.0015999998, y: 0.0010666669, z: 0.003333426}
+  m_LocalPosition: {x: 0.00007999998, y: 0.00047999935, z: -0.000299998}
+  m_LocalScale: {x: 0.0015999998, y: 0.0010666668, z: 0.0033334258}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 9059782131882247588}
+  m_Father: {fileID: 5621816453979965679}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7133386147903637302
@@ -230,11 +294,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7987393514493006102}
   m_LocalRotation: {x: -0.7052136, y: -0, z: -0, w: 0.708995}
-  m_LocalPosition: {x: 0.00006, y: 0.00049, z: -0.0003}
-  m_LocalScale: {x: 0.0015999998, y: 0.0010666669, z: 0.003333426}
+  m_LocalPosition: {x: 0.000059999977, y: 0.00048999896, z: -0.00030000007}
+  m_LocalScale: {x: 0.0015999998, y: 0.0010666668, z: 0.0033334258}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 493709668038440561}
+  m_Father: {fileID: 7681345543042804584}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2940497196102881978
@@ -500,10 +564,10 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1463446455419581053, guid: 9e29e758eb64dbd4d9112340c56013e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7166456427523388613}
+      addedObject: {fileID: 7681345543042804584}
     - targetCorrespondingSourceObject: {fileID: -1211475692411682392, guid: 9e29e758eb64dbd4d9112340c56013e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8094067308036524520}
+      addedObject: {fileID: 5621816453979965679}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e29e758eb64dbd4d9112340c56013e1, type: 3}
 --- !u!4 &493709668038440561 stripped
