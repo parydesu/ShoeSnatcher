@@ -254,7 +254,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323340}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.25, z: 0.1}
+  m_LocalPosition: {x: 0, y: 1.25, z: 0.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -275,7 +275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sensitivity: 2
   minVerticalAngle: -40
-  maxVerticalAngle: 40
+  maxVerticalAngle: 70
   minHorizontalAngle: -90
   maxHorizontalAngle: 90
 --- !u!1001 &31654559
@@ -5633,6 +5633,7 @@ GameObject:
   - component: {fileID: 1968457464}
   - component: {fileID: 1968457463}
   - component: {fileID: 1968457469}
+  - component: {fileID: 1968457470}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -5769,6 +5770,31 @@ MonoBehaviour:
   height: 1.95
   size: 0.2
   showTime: 1.2
+--- !u!114 &1968457470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968457462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c37e23d4a569f7489939376a5fb6741, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  music: {fileID: 8300000, guid: df04e08dad2f2224d839a9bf3e9ea694, type: 3}
+  musicVolume: 0.35
+  kick: {fileID: 8300000, guid: 818648c9a0aa37c44a11807abc28f0bf, type: 3}
+  miss: {fileID: 8300000, guid: c9b54c0e0227a0440a111ead1744b008, type: 3}
+  push: {fileID: 8300000, guid: 9c00f89afa6ccab4ba32b5a37339d04b, type: 3}
+  pushWarning: {fileID: 8300000, guid: 4fdfddadfa298eb46875ce5a360e2a3e, type: 3}
+  steal: {fileID: 8300000, guid: 2f5d7f28b808b5d409dae3be6fb322f2, type: 3}
+  goldSteal: {fileID: 8300000, guid: 2f5d7f28b808b5d409dae3be6fb322f2, type: 3}
+  eliminated: {fileID: 0}
+  count: {fileID: 8300000, guid: 33e3e838728e2df41bd4aa8704110709, type: 3}
+  go: {fileID: 0}
+  win: {fileID: 8300000, guid: 868843ad2ae2c544f94a8c52d85687f5, type: 3}
+  menuClick: {fileID: 8300000, guid: ede3904802fd5ac429476b2919ad7554, type: 3}
 --- !u!1001 &1968993049
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5807,6 +5833,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4260815475955814001, guid: 5ecbc375ad048134bbb3e0b8e9e8f403, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4296404811848210420, guid: 5ecbc375ad048134bbb3e0b8e9e8f403, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5150442282904552294, guid: 5ecbc375ad048134bbb3e0b8e9e8f403, type: 3}
@@ -5851,6 +5881,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5150442282904552294, guid: 5ecbc375ad048134bbb3e0b8e9e8f403, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6516126091448723066, guid: 5ecbc375ad048134bbb3e0b8e9e8f403, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

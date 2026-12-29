@@ -30,7 +30,15 @@ public class CombatManager : MonoBehaviour
 
         // رو به هم وایسادن، پس پای مقابل هدف چک می‌شه
         Kid.FootState targetFoot = isRightFoot ? target.leftFootState : target.rightFootState;
-        if (targetFoot == Kid.FootState.PullingBack) yield break;
+        // صدای درگیری‌های بقیه آروم‌تره
+        float volume = attacker.isHuman || target.isHuman ? 1f : 0.25f;
+
+        if (targetFoot == Kid.FootState.PullingBack)
+        {
+            AudioManager.Play(Sfx.Miss, volume);
+            yield break;
+        }
+        AudioManager.Play(isPush ? Sfx.Push : Sfx.Kick, volume);
 
         if (isPush)
         {
@@ -64,6 +72,7 @@ public class CombatManager : MonoBehaviour
             else attacker.normalShoesOwned++;
 
             attacker.RefillHealth();
+            AudioManager.Play(loser.hasGoldenShoes ? Sfx.GoldSteal : Sfx.Steal, attacker.isHuman ? 1f : 0.4f);
         }
 
         loser.Eliminate(fall);

@@ -1,12 +1,11 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public enum GameState { Menu, Countdown, Playing, Interrupted, GameOver }
 
-public class GameManager : MonoBehaviour
-{
+public class GameManager : MonoBehaviour {
     public GameConfig gameConfig;
     public SpawnManager spawnManager;
     public ScoreManager scoreManager;
@@ -18,18 +17,16 @@ public class GameManager : MonoBehaviour
     public readonly List<Kid> eliminationOrder = new List<Kid>();
     private float currentTime;
 
-    void Start()
-    {
+    void Start() {
         currentTime = gameConfig.matchDuration;
         ShowTime();
         StartCoroutine(Countdown());
     }
 
-    IEnumerator Countdown()
-    {
+    IEnumerator Countdown() {
         currentState = GameState.Countdown;
-        for (int i = 3; i > 0; i--)
-        {
+        AudioManager.Play(Sfx.Count); // کل فایل شمارش، فقط یه بار
+        for (int i = 3; i > 0; i--) {
             Announce(i.ToString());
             yield return new WaitForSeconds(1f);
         }
@@ -37,8 +34,7 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Playing;
     }
 
-    void Update()
-    {
+    void Update() {
         if (currentState != GameState.Playing) return;
 
         currentTime = Mathf.Max(0f, currentTime - Time.deltaTime);
@@ -46,45 +42,41 @@ public class GameManager : MonoBehaviour
         if (currentTime <= 0f) EndGame();
     }
 
-    void ShowTime()
-    {
+    void ShowTime() {
         int seconds = Mathf.CeilToInt(currentTime);
         timerText.text = string.Format("{0:00}:{1:00}", seconds / 60, seconds % 60);
     }
 
-    void Announce(string message)
-    {
+    void Announce(string message) {
         announceText.text = message;
         announceText.gameObject.SetActive(message != "");
     }
 
-    public void HandleElimination(Kid loser)
-    {
+    public void HandleElimination(Kid loser) {
         eliminationOrder.Add(loser);
+        AudioManager.Play(Sfx.Out);
         pushDragController.Cancel();
         StartCoroutine(Interruption(loser));
     }
 
-    IEnumerator Interruption(Kid loser)
-    {
+    IEnumerator Interruption(Kid loser) {
         currentState = GameState.Interrupted;
         Announce(loser.DisplayName + " OUT!");
         yield return new WaitForSeconds(2f);
 
         spawnManager.RebuildCircle();
-        if (spawnManager.activeKids.Count <= 1)
-        {
+        if (spawnManager.activeKids.Count <= 1) {
             EndGame();
             yield break;
         }
         yield return Countdown();
     }
 
-    void EndGame()
-    {
+    void EndGame() {
         currentState = GameState.GameOver;
         pushDragController.Cancel();
         Announce("");
+        AudioManager.Play(Sfx.Win);
         scoreManager.ShowFinalRankings();
     }
 }

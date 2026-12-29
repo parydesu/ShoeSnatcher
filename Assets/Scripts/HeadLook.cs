@@ -14,6 +14,7 @@ public class HeadLook : MonoBehaviour
 
     void Start()
     {
+        sensitivity = PlayerPrefs.GetFloat("sensitivity", sensitivity);
         // قفل کردن موس در مرکز صفحه (اختیاری، بسته به نیاز بازی)
         // Cursor.lockState = CursorLockMode.Locked;
     }

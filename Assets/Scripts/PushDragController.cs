@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PushDragController : MonoBehaviour {
+public class PushDragController : MonoBehaviour
+{
     public GameConfig gameConfig;
     public GameManager gameManager;
     public CombatManager combatManager;
@@ -16,18 +17,21 @@ public class PushDragController : MonoBehaviour {
     private Kid attacker;
     private string side, sideEnd;
 
-    void Awake() {
+    void Awake()
+    {
         pushDefenseSlider.onValueChanged.AddListener(OnSliderValueChanged);
         pushDefenseSlider.gameObject.SetActive(false);
     }
 
-    public void StartPushDefense(Kid from) {
+    public void StartPushDefense(Kid from)
+    {
         if (isDragging || gameManager.currentState != GameState.Playing) return;
 
         attacker = from;
         isDragging = true;
         startTime = Time.time;
         progress = 0f;
+        AudioManager.Play(Sfx.PushWarning);
         pushDefenseSlider.SetValueWithoutNotify(0f);
         pushDefenseSlider.gameObject.SetActive(true);
 
@@ -36,11 +40,13 @@ public class PushDragController : MonoBehaviour {
         sideEnd = side == "" ? " >>" : "";
     }
 
-    void Update() {
+    void Update()
+    {
         if (!isDragging) return;
 
         float left = gameConfig.pushDefenseTime - (Time.time - startTime);
-        if (warningText != null) {
+        if (warningText != null)
+        {
             warningText.text = side + "PUSH! DRAG!  " + Mathf.Max(0f, left).ToString("0.0") + sideEnd;
             // چشمک زدن
             warningText.color = Mathf.PingPong(Time.time * 4f, 1f) > 0.5f ? Color.red : Color.yellow;
@@ -51,11 +57,13 @@ public class PushDragController : MonoBehaviour {
         combatManager.Eliminate(playerKid, attacker, true);
     }
 
-    private void OnSliderValueChanged(float value) {
+    private void OnSliderValueChanged(float value)
+    {
         if (!isDragging) return;
 
         // باید بکشه؛ کلیک مستقیم روی انتهای نوار قبول نیست
-        if (value - progress > 0.3f) {
+        if (value - progress > 0.3f)
+        {
             pushDefenseSlider.SetValueWithoutNotify(progress);
             return;
         }
@@ -63,7 +71,8 @@ public class PushDragController : MonoBehaviour {
         if (progress >= 0.98f) Cancel();
     }
 
-    public void Cancel() {
+    public void Cancel()
+    {
         isDragging = false;
         pushDefenseSlider.gameObject.SetActive(false);
     }
