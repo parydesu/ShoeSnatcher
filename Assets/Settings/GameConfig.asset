@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775be732b806ec74f9b08e1b02f2d92d, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  matchDuration: 60
+  matchDuration: 180
   circleRadius: 2
   initialGoldenShoesCount: 2
   damageNormalToNormal: 10
