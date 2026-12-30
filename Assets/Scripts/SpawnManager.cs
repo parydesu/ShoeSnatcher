@@ -7,15 +7,31 @@ public class SpawnManager : MonoBehaviour
     public GameConfig gameConfig;
     public List<Kid> allKids;          // Player های 01 تا 10 به ترتیب
     public Transform centerPoint;
+    public List<ShoeDesign> shoeDesigns;   // مدل‌های معمولی
+    public ShoeDesign goldenDesign;        // کفش مخصوص برند
     public List<Kid> activeKids = new List<Kid>();
 
     void Start()
     {
         activeKids = new List<Kid>(allKids);
         ArrangeKidsInCircle();
+        DealShoes();
 
         foreach (Kid kid in allKids.OrderBy(k => Random.value).Take(gameConfig.initialGoldenShoesCount))
-            kid.GiveGoldenShoes();
+            kid.GiveGoldenShoes(goldenDesign);
+    }
+
+    // اول همه‌ی مدل‌ها استفاده می‌شن، بعد تکراری میفته
+    private void DealShoes()
+    {
+        if (shoeDesigns == null || shoeDesigns.Count == 0) return;
+        List<ShoeDesign> deck = new List<ShoeDesign>();
+        foreach (Kid kid in allKids)
+        {
+            if (deck.Count == 0) deck.AddRange(shoeDesigns.OrderBy(d => Random.value));
+            kid.WearShoes(deck[0]);
+            deck.RemoveAt(0);
+        }
     }
 
     public void ArrangeKidsInCircle()
